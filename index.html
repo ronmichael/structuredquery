@@ -3,13 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Structured Query</title>
+<meta name="color-scheme" content="light dark"><title>Structured Query</title>
 <meta name="description" content="An information technology and software development consultancy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --accent: #1F5FAD; --ink: #16181D; --muted: #4A4E57; --ground: #F7F7F5; }
+  :root {
+    --accent: #1F5FAD; --accent-hover: #184C8A; --on-accent: #fff;
+    --ink: #16181D; --muted: #4A4E57; --ground: #F7F7F5;
+    --surface: #fff; --rule: #DCDCD6; --tag-border: #D3D3CC; --card-border: #E3E3DD;
+    --logo-filter: none; --logo-blend: multiply;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #6FA8F0; --accent-hover: #9CC4F7; --on-accent: #0B1A2E;
+      --ink: #ECECE8; --muted: #A9ADB6; --ground: #14161A;
+      --surface: #1D2026; --rule: #2E323A; --tag-border: #3A3F48; --card-border: #2E323A;
+      --logo-filter: invert(1); --logo-blend: screen;
+    }
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--ground); color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; }
@@ -17,18 +31,18 @@
   .hero { min-height: 100vh; padding: 96px 0; display: flex; flex-direction: column; justify-content: center; gap: 32px; position: relative; }
   .mono { font-family: "IBM Plex Mono", monospace; }
   .title { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px; }
-  .title img { width: clamp(3.5rem, 8vw, 6.5rem); height: auto; display: block; mix-blend-mode: multiply; }
+  .title img { width: clamp(3.5rem, 8vw, 6.5rem); height: auto; display: block; mix-blend-mode: var(--logo-blend); filter: var(--logo-filter); }
   h1 { margin: 0; font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; }
   .hero > p { margin: 0; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.45; color: var(--muted); max-width: 34ch; }
   .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 500; text-decoration: none; }
-  .btn:hover { background: #184C8A; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 8px;   background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 500; text-decoration: none; }
+    .btn:hover { background: var(--accent-hover); }
   .email { font-size: 15px; color: var(--muted); }
   .email:hover { color: var(--accent); }
   .more-link { font-size: 14px; color: var(--muted); text-decoration: none; letter-spacing: 0.02em; }
   .more-link:hover { color: var(--accent); }
 
-  .details { border-top: 1px solid #DCDCD6; padding: 88px 0 96px; display: flex; flex-direction: column; gap: 80px; }
+  .details { border-top: 1px solid var(--rule); padding: 88px 0 96px; display: flex; flex-direction: column; gap: 80px; }
   .details section { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; }
   .details h2 { margin: 0; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.04em; color: var(--accent); }
   .details h2::before { content: "-- "; opacity: 0.6; }
@@ -39,14 +53,14 @@
   .stack { display: flex; flex-direction: column; gap: 36px; }
   .item { max-width: 72ch; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .tags li { font-family: "IBM Plex Mono", monospace; font-size: 13px; padding: 6px 12px; border: 1px solid #D3D3CC; border-radius: 6px; background: #fff; color: var(--ink); }
+  .tags li { font-family: "IBM Plex Mono", monospace; font-size: 13px; padding: 6px 12px; border: 1px solid var(--tag-border); border-radius: 6px; background: var(--surface); color: var(--ink); }
   .tags a { color: inherit; text-decoration: none; }
   .tags a:hover { color: var(--accent); }
   .skill-groups { display: flex; flex-direction: column; gap: 28px; }
   .skill-groups h3 { font-size: 0.9375rem; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
   .details p.note { margin-top: 20px; font-size: 0.9375rem; }
   .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-  blockquote { margin: 0; padding: 24px; background: #fff; border: 1px solid #E3E3DD; border-radius: 8px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+  blockquote { margin: 0; padding: 24px; background: var(--surface); border: 1px solid var(--card-border); border-radius: 8px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
   blockquote p { font-size: 1rem; }
   blockquote footer { font-size: 14px; color: var(--ink); line-height: 1.4; }
   blockquote footer span { display: block; color: var(--muted); font-size: 13px; }
