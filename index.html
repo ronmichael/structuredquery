@@ -58,6 +58,9 @@
   .meta { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
   .stack { display: flex; flex-direction: column; gap: 36px; }
   .item { max-width: 72ch; }
+  .details p.lead { color: var(--ink); font-size: 1.1875rem; line-height: 1.5; max-width: 52ch; margin-bottom: 36px; }
+  .beats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px 48px; }
+  .beats p { font-size: 1rem; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .tags li { font-family: "IBM Plex Mono", monospace; font-size: 13px; padding: 6px 12px; border: 1px solid var(--tag-border); border-radius: 6px; background: var(--surface); color: var(--ink); }
   .tags a { color: inherit; text-decoration: none; }
@@ -124,50 +127,35 @@
   </section>
 
   <section>
-    <h2>experience</h2>
-    <div class="stack">
-      <div class="item">
-        <div class="meta">2013 &ndash; present</div>
-        <h3>Structured Query &mdash; Enterprise Architecture Consultant</h3>
-        <p>Delivering integrations across Azure, AWS, OpenAI, Salesforce, Microsoft 365, NetSuite, HubSpot, Zendesk, Bullhorn, ExponentHR, Emburse, Service Desk, SCORM Cloud, Google APIs, and many more.</p>
-      </div>
-      <div class="item">
-        <div class="meta">2014 &ndash; 2021</div>
-        <h3>Sustrana &mdash; CTO &amp; Co-founder</h3>
-        <p>Sustrana was a SaaS platform for building, launching, and scaling sustainability programs. As CTO, Ron led design and engineering of a product built lean and iteratively, applying modern user experience, information architecture, and gamification techniques.</p>
-      </div>
-      <div class="item">
-        <div class="meta">2004 &ndash; 2013</div>
-        <h3>Byzet &amp; Fynydd &mdash; Founder, Co-founder &amp; CTO</h3>
-        <p>Founded Byzet, a lean software consultancy delivering custom web applications and websites for growing small and mid-sized businesses, then grew it into Fynydd, a larger software development consultancy. Set technology strategy across the company and its client work, and, as co-owner, shaped the culture, hiring, and leadership of a team of employees and contractors.</p>
-      </div>
-      <div class="item">
-        <div class="meta">1993 &ndash; 2004</div>
-        <h3>Honeywell &mdash; Advanced Solution Provider</h3>
-        <p>Architect and lead developer of the CRM platform that powered much of Honeywell Industrial Control&rsquo;s North American service operations, leading a small development and support team while staying deep in the code.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>selected work</h2>
-    <div class="stack">
-      <div class="item">
-        <h3>CSC &mdash; a 25+ year multi-client platform</h3>
-        <p>Built to run a client&rsquo;s IT service business and grown into a mature, Azure cloud-based system used by every employee. It manages contracts, customer service, procurement, learning management, timesheets, asset management, and preventive maintenance, and is integrated with ExponentHR, Emburse, ADP, NetSuite, SharePoint, Zendesk, HubSpot, Bullhorn, Microsoft 365, Microsoft Entra, and Chase Travel. It also integrates with customer-side systems, including Salesforce, ServiceDesk, and SAP.</p>
-        <p>It has never stopped evolving. Today it includes a mobile progressive web app and is connected to AI through a Model Context Protocol (MCP) server secured with Microsoft Entra, so assistants such as Claude, ChatGPT, and Microsoft Copilot can work with the same business data and processes as the people using it.</p>
-      </div>
-      <div class="item">
-        <h3>Contract Management System (Honeywell)</h3>
-        <p>Managed contract deliverables and billing, service request assignment and delivery, parts procurement, and even employee skills and training. It served employees across North and South America and was recognized for cutting the annual operating cost of a single contract by $500K. Ron owned the entire software lifecycle from creation to sunset.</p>
-      </div>
-      <div class="item">
-        <h3>FastVax web portals</h3>
-        <p>Portals for customers, employees, and nurses that streamlined scheduling, delivery, and billing for about 10,000 vaccinations a year in the greater Philadelphia area. Also supported the merger of two companies&rsquo; IT systems after an acquisition.</p>
-      </div>
-      <div class="item">
-        <h3>MEMM</h3>
-        <p>Applications and services providing real-time stock monitoring for an investment firm, acting as a repository of research and history captured both manually and automatically from many sources.</p>
+    <h2>track record</h2>
+    <div>
+      <p class="lead">The pattern hasn&rsquo;t changed in thirty years: find where the work gets stuck, fix the process, then build the system around it.</p>
+      <div class="beats">
+        <div class="item">
+          <div class="meta">CSC &middot; 20+ years</div>
+          <h3>One platform runs the business</h3>
+          <p>Started as the system behind a client&rsquo;s IT service business. Now every employee uses it for contracts, service, procurement, training, timesheets, and maintenance, and AI assistants work from the same data and processes as the staff.</p>
+        </div>
+        <div class="item">
+          <div class="meta">Honeywell &middot; 1993&ndash;2004</div>
+          <h3>$500K a year off a single contract</h3>
+          <p>Designed and led the system behind much of Honeywell Industrial Control&rsquo;s North American service operations, covering contracts, billing, service assignments, parts, and staff skills. Owned it from the first line of code to sunset.</p>
+        </div>
+        <div class="item">
+          <div class="meta">Byzet &middot; Fynydd &middot; Sustrana &middot; 2004&ndash;2021</div>
+          <h3>Built companies, not just software</h3>
+          <p>Founded a lean consultancy, grew it into a larger one, and as co-owner shaped its strategy, hiring, and culture. Later co-founded Sustrana and, as CTO, led a lean, iterative product for launching sustainability programs.</p>
+        </div>
+        <div class="item">
+          <div class="meta">FastVax</div>
+          <h3>10,000 vaccinations a year, smoother</h3>
+          <p>Portals for customers, employees, and nurses that streamlined scheduling, delivery, and billing across greater Philadelphia. Then brought two companies&rsquo; systems together after an acquisition.</p>
+        </div>
+        <div class="item">
+          <div class="meta">MEMM</div>
+          <h3>Research in one place, in real time</h3>
+          <p>Real-time stock monitoring for an investment firm, pulling research and history from many sources, some by hand and some automatically, into a single record.</p>
+        </div>
       </div>
     </div>
   </section>
